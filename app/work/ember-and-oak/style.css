@@ -1,0 +1,178 @@
+.oak {
+  background: #f5ecda;
+  color: #3e2416;
+  --radius: 32px;
+  --accent: #492a1a;
+  --sheet: #fff7e7;
+}
+.oak-cover {
+  height: calc(96svh - 40px);
+  min-height: 570px;
+  position: relative;
+  color: #fff3dc;
+  background: #21130c;
+  isolation: isolate;
+  padding: 0 var(--g);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.oak-cover img {
+  position: absolute;
+  right: 0;
+  z-index: -2;
+  width: 77%;
+  object-position: 50% 47%;
+}
+.oak-cover:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #21130c 23%, transparent 72%),
+    linear-gradient(#1f0e0b55, transparent 30%);
+}
+.oak header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px 0;
+  border-bottom: 1px solid #fff4;
+}
+.oak header span {
+  font: clamp(28px, 3.5vw, 68px) var(--serif);
+  letter-spacing: -0.03em;
+}
+.oak nav {
+  display: flex;
+  gap: 3vw;
+  font-size: 15px;
+}
+.oak header button,
+.oak-cover .action {
+  border: 1px solid;
+  border-radius: 40px;
+  padding: 13px 25px;
+  font-size: 14px;
+  background: transparent;
+  color: inherit;
+}
+.oak header button:hover,
+.oak-cover .action:hover {
+  color: #281c15;
+  background: #fff3dc;
+}
+.oak small {
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.17em;
+}
+.oak-cover > div {
+  padding-bottom: 8vh;
+}
+.oak h1,
+.oak h2 {
+  font: clamp(76px, min(9.3vw, 16vh), 200px)/0.93 var(--serif);
+  letter-spacing: -0.035em;
+  margin: 19px 0 34px;
+}
+.oak h2 {
+  font-size: clamp(66px, 7vw, 155px);
+}
+.oak #menu,
+.oak #gallery {
+  display: grid;
+  grid-template-columns: 42% 50%;
+  gap: 8%;
+  padding: 8vw var(--g);
+}
+.oak aside img {
+  width: 80%;
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 50% 50% 0 0;
+}
+.drink {
+  border-bottom: 1px solid #492a1a38;
+  padding: 20px 0;
+  animation: enter 0.3s;
+}
+.drink h3 {
+  font: clamp(26px, 2.25vw, 48px) var(--serif);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.drink span {
+  font: 16px var(--sans);
+}
+.drink p {
+  font-size: 14px;
+  opacity: 0.78;
+}
+.oak #gallery {
+  background: #392316;
+  color: #fff3dc;
+  align-items: center;
+  grid-template-columns: 50% 42%;
+}
+#visit p {
+  margin-bottom: 26px;
+  line-height: 1.7;
+}
+#visit .action {
+  background: #fff3dc;
+  color: #392316;
+}
+.oak-chat {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  margin: 16px 20px;
+  font-size: 14px;
+  min-height: 44px;
+}
+@media (max-width: 780px) {
+  .oak-cover {
+    min-height: 600px;
+    height: 86svh;
+  }
+  .oak-cover img {
+    width: 100%;
+    object-position: 60% 50%;
+  }
+  .oak-cover:before {
+    background: linear-gradient(
+      #1108008a,
+      transparent 30%,
+      #13090028 45%,
+      #170b03eb 100%
+    );
+  }
+  .oak nav,
+  .oak aside img {
+    display: none;
+  }
+  .oak header button {
+    padding: 12px;
+    font-size: 12px;
+  }
+  .oak h1 {
+    font-size: 15vw;
+  }
+  .oak h2 {
+    font-size: 58px;
+  }
+  .oak #menu,
+  .oak #gallery {
+    display: block;
+    padding-block: 55px;
+  }
+  .oak #visit {
+    padding-top: 40px;
+  }
+  .oak-chat {
+    margin-left: 10px;
+  }
+}

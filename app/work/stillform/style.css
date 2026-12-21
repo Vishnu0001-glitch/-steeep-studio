@@ -1,0 +1,240 @@
+.still {
+  background: #fcfcfa;
+  color: #171717;
+  --heading: var(--sans);
+  --accent: #141414;
+  --sheet: white;
+  font-size: 14px;
+}
+.still header {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 14px 3vw;
+}
+.still header a:first-child {
+  font-weight: 680;
+  letter-spacing: -0.085em;
+  font-size: 28px;
+  margin-right: auto;
+}
+.still header button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+}
+.campaign {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  background: #4c443e;
+  color: white;
+}
+.campaign img {
+  height: calc(94svh - 90px);
+  min-height: 420px;
+  max-height: 70vw;
+  transition: filter 0.6s;
+}
+.campaign img:hover {
+  filter: brightness(0.88);
+}
+.campaign h1 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: 550;
+  letter-spacing: -0.087em;
+  font-size: 16.6vw;
+  line-height: 1;
+  pointer-events: none;
+}
+.campaign a:last-child {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  white-space: nowrap;
+  border-bottom: 1px solid;
+  padding: 12px 0;
+  text-shadow: 0 1px 4px #000;
+}
+.still #shop {
+  padding: 4vw 2.5vw 7vw;
+}
+.still #shop h2 {
+  font-size: 17px;
+  letter-spacing: -0.035em;
+  margin: 16px 0 26px;
+}
+.pieces {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px 1vw;
+}
+.pieces article {
+  position: relative;
+}
+.pieces a > div {
+  overflow: hidden;
+  background: #dfd9cf;
+}
+.pieces img {
+  aspect-ratio: 0.78;
+  transition: transform 0.6s;
+}
+.pieces a:hover img {
+  transform: scale(1.04);
+}
+.pieces a span {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  margin-top: 14px;
+  gap: 6px;
+  letter-spacing: -0.03em;
+}
+.pieces b {
+  font-weight: 400;
+}
+.pieces small {
+  color: #676663;
+}
+.still .save {
+  width: 48px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+}
+.pieces .save {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: white;
+  filter: drop-shadow(0 0 3px #0007);
+}
+.pieces .save:focus-visible {
+  outline-offset: -4px;
+}
+.garment {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+}
+.garment img {
+  max-height: 90svh;
+  aspect-ratio: 0.9;
+}
+.garment > div {
+  padding: 5vw 7vw;
+}
+.garment h1 {
+  font-size: clamp(36px, 4vw, 92px);
+  letter-spacing: -0.065em;
+  margin: 36px 0 8px;
+  line-height: 1.1;
+}
+.garment p {
+  line-height: 1.75;
+  margin: 0 0 24px;
+}
+.garment fieldset button {
+  margin: 10px 6px 0 0;
+  border: 1px solid #999;
+  min-width: 44px;
+  padding: 12px;
+}
+.garment fieldset [aria-pressed="true"] {
+  background: black;
+  color: white;
+}
+.garment .save {
+  border: 1px solid;
+}
+.garment details {
+  padding: 16px 0;
+  border-block: 1px solid #b9b9b9;
+}
+.garment summary {
+  padding: 8px 0;
+}
+.still .sheet .pieces {
+  grid-template-columns: 1fr 1fr;
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .still header {
+    gap: 13px;
+    font-size: 12px;
+  }
+  .still header a:first-child {
+    font-size: 5.4vw;
+  }
+  .campaign {
+    grid-template-columns: 100%;
+  }
+  .campaign img {
+    height: 75svh;
+    max-height: none;
+  }
+  .campaign a:nth-child(2) {
+    display: none;
+  }
+  .pieces {
+    grid-template-columns: repeat(2, 1fr);
+    font-size: 13px;
+    gap: 22px 10px;
+  }
+  .pieces a span {
+    display: grid;
+    gap: 3px;
+  }
+  .garment {
+    display: block;
+  }
+  .garment img {
+    max-height: 60svh;
+  }
+  .garment > div {
+    padding: 26px 5vw;
+  }
+  .garment h1 {
+    margin-top: 20px;
+  }
+}
+.campaign:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 10%,
+    #17130f40 50%,
+    transparent 74%,
+    #110e0a80
+  );
+  pointer-events: none;
+}
+.campaign h1,
+.campaign a:last-child {
+  z-index: 1;
+}
+.pieces .save {
+  filter: drop-shadow(0 1px 3px #0009);
+}
+@media (max-width: 760px) {
+  .still header a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .still header button {
+    min-width: 34px;
+    justify-content: center;
+  }
+}

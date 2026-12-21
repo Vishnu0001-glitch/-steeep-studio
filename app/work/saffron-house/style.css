@@ -1,0 +1,169 @@
+.saffron {
+  --accent: #edcd8c;
+  --on-accent: #400e1a;
+  --heading: var(--classic);
+  background: #400e1a;
+  color: #fff2d8;
+  text-align: center;
+  --sheet: #fef4e0;
+  --sheet-ink: #400e1a;
+}
+.saffron .sheet {
+  text-align: left;
+}
+.saffron header {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  padding: 20px 4vw;
+  border-bottom: 1px solid #edcd8c61;
+}
+.saffron header span {
+  font: 500 clamp(24px, 3.45vw, 72px) var(--classic);
+  letter-spacing: -0.055em;
+}
+.saffron header a,
+.saffron small,
+.saffron .action {
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+.saffron .action {
+  color: #400e1a;
+  padding: 18px 28px;
+}
+.banquet {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  align-items: center;
+  padding: 4vw 7vw 6vw 4vw;
+}
+.banquet figure {
+  height: clamp(440px, 42vw, 78vh);
+  border-radius: 50% 50% 0 0;
+  overflow: hidden;
+  outline: 1px solid #edcd8c;
+  outline-offset: 8px;
+}
+.banquet figure img {
+  animation: banquet 2.4s both;
+}
+@keyframes banquet {
+  from {
+    transform: scale(1.12);
+  }
+}
+.banquet span {
+  display: block;
+  font: 48px var(--classic);
+  color: var(--accent);
+}
+.saffron h1,
+.saffron section h2 {
+  font: 500 clamp(58px, 7.5vw, 155px)/0.9 var(--classic);
+  letter-spacing: -0.062em;
+  margin: 28px 0;
+}
+.saffron i {
+  color: var(--accent);
+}
+.saffron section p {
+  line-height: 1.75;
+  opacity: 0.86;
+  margin: 0 auto 32px;
+  max-width: 36ch;
+}
+.saffron #dishes {
+  background: #fff2d8;
+  color: #400e1a;
+  padding: 7vw var(--g);
+}
+.saffron #dishes small {
+  color: #82531e;
+}
+.saffron .filters {
+  justify-content: center;
+  margin-bottom: 42px;
+}
+.signatures {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3vw;
+}
+.saffron article {
+  animation: enter 0.5s;
+}
+.saffron article img {
+  aspect-ratio: 1;
+  height: auto;
+  margin-bottom: 25px;
+}
+.saffron article h3 {
+  font: 600 clamp(26px, 2.45vw, 50px) var(--classic);
+  letter-spacing: -0.045em;
+}
+.saffron article p {
+  font-size: 14px;
+  margin: 5px auto;
+}
+.course-list {
+  max-width: 700px;
+  margin: auto;
+}
+.course-list article {
+  border-bottom: 1px solid #400e1a40;
+  padding: 24px 0;
+}
+#private {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+#private > div {
+  padding: 5vw;
+}
+@media (max-width: 720px) {
+  .saffron header {
+    padding: 19px 3vw;
+  }
+  .saffron header a {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+  .saffron header span {
+    font-size: 6.25vw;
+  }
+  .banquet,
+  #private,
+  .signatures {
+    display: block;
+  }
+  .banquet {
+    padding: 28px 6vw 52px;
+  }
+  .banquet figure {
+    height: 77vw;
+    margin-top: 46px;
+  }
+  .saffron h1 {
+    font-size: 14vw;
+  }
+  .saffron section h2 {
+    font-size: 12vw;
+  }
+  .saffron #dishes,
+  #private > div {
+    padding-block: 58px;
+  }
+  .saffron .filters {
+    gap: 12px;
+  }
+  .saffron .filters button {
+    font-size: 13px;
+  }
+  .signatures article + article {
+    margin-top: 34px;
+  }
+}

@@ -1,0 +1,267 @@
+.athletics {
+  background: #151515;
+  color: white;
+  --accent: #d0fa48;
+  --on-accent: #131313;
+  --heading: "Anton", Impact, sans-serif;
+}
+.athletics header,
+.athletics nav,
+.sprint a,
+#plans button,
+.class-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.athletics header {
+  padding: 16px 4vw;
+}
+.athletics header strong {
+  font: 34px/1 var(--heading);
+  letter-spacing: -0.04em;
+  transform: skewX(-8deg);
+}
+.athletics header i {
+  font: 600 11px var(--sans);
+  letter-spacing: 0.05em;
+}
+.athletics nav {
+  gap: 3vw;
+  font-size: 14px;
+}
+.athletics header .action,
+.sprint a {
+  font-weight: 750;
+  text-transform: uppercase;
+}
+.sprint {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(88svh - 85px);
+  display: flex;
+  align-items: end;
+  padding: 5vw var(--g);
+  background: #050505;
+}
+.sprint img {
+  width: 72%;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: -2;
+  object-position: 62% 36%;
+}
+.sprint:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #050505 28%, transparent 65%);
+  z-index: -1;
+}
+.athletics small,
+.class-row p {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font: 13px monospace;
+}
+.athletics h1,
+.athletics section h2,
+.athletics h3,
+#plans strong {
+  font: 16vw/0.97 var(--heading);
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+}
+.athletics h1 {
+  margin: 22px 0;
+  animation: sprint 0.65s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+@keyframes sprint {
+  from {
+    transform: translateX(-6vw);
+    opacity: 0;
+  }
+}
+.athletics h1 i {
+  color: var(--accent);
+  font-style: normal;
+}
+.sprint a {
+  width: fit-content;
+  gap: 18px;
+  font-size: 14px;
+}
+#sessions,
+#plans {
+  padding: 6vw var(--g);
+}
+#sessions {
+  background: var(--accent);
+  color: #141414;
+}
+.athletics section h2 {
+  font-size: clamp(44px, 6vw, 134px);
+  margin-bottom: 36px;
+}
+.athletics h3,
+#plans strong {
+  font-size: clamp(26px, 3vw, 72px);
+}
+.athletics .filters {
+  gap: 1vw;
+  margin-bottom: 30px;
+}
+.athletics .filters button {
+  flex: 1;
+  border: 1px solid black;
+  text-transform: uppercase;
+  opacity: 1;
+  font-weight: 650;
+}
+.athletics .filters button[aria-pressed="true"] {
+  background: black;
+  color: var(--accent);
+}
+.class-row,
+#plans button {
+  padding: 25px 0;
+  border-top: 1px solid;
+  animation: enter 0.4s;
+  gap: 12px;
+}
+.class-row h3,
+#plans strong {
+  width: 35%;
+}
+.class-row button {
+  padding: 8px;
+}
+.trainers,
+#bmi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.trainers article {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.trainers article div {
+  padding: 2vw;
+}
+.trainers h3 {
+  margin: 16px 0;
+}
+.trainers p {
+  font-size: 14px;
+  color: #d1d1d1;
+}
+#plans button {
+  width: 100%;
+  text-align: left;
+}
+#plans button:hover {
+  color: var(--accent);
+}
+#plans button span {
+  margin-right: auto;
+}
+#plans small {
+  display: block;
+  color: var(--accent);
+  margin-top: 16px;
+}
+#bmi {
+  background: #eaeaea;
+  color: #111;
+}
+#bmi form {
+  padding: 5vw;
+}
+#bmi h2 {
+  font-size: 4.5vw;
+}
+#bmi label {
+  display: grid;
+  margin: 16px 0;
+}
+#bmi input {
+  border-bottom: 2px solid;
+  padding: 12px 0;
+  font-size: 18px;
+}
+#bmi output {
+  font-weight: bold;
+  margin-left: 15px;
+}
+@media (max-width: 780px) {
+  .athletics header strong {
+    font-size: 26px;
+  }
+  .athletics header i {
+    display: block;
+    font-size: 9px;
+  }
+  .athletics nav {
+    display: none;
+  }
+  .sprint {
+    min-height: 73svh;
+    padding-bottom: 38px;
+  }
+  .sprint img {
+    width: 100%;
+    object-position: 65% center;
+  }
+  .sprint:after {
+    background: linear-gradient(transparent, #000b);
+  }
+  .athletics small {
+    font-size: 11px;
+  }
+  .athletics h1 {
+    font-size: 22vw;
+  }
+  #sessions,
+  #plans {
+    padding-block: 52px;
+  }
+  .athletics .filters button {
+    font-size: 12px;
+  }
+  .class-row p,
+  #plans button span {
+    display: none;
+  }
+  .class-row h3 {
+    width: auto;
+    font-size: 24px;
+  }
+  .trainers,
+  #bmi {
+    display: block;
+  }
+  .trainers article div {
+    padding: 22px 12px;
+  }
+  .trainers p {
+    font-size: 13px;
+  }
+  #plans strong {
+    width: auto;
+  }
+  #plans button b {
+    margin-left: auto;
+    font-size: 13px;
+  }
+  #bmi img {
+    height: 55vw;
+  }
+  #bmi h2 {
+    font-size: 10vw;
+  }
+  #bmi form {
+    padding-block: 42px;
+  }
+}

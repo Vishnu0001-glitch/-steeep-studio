@@ -1,0 +1,256 @@
+.north {
+  background: #f4f4ef;
+  color: #1f3b33;
+  --accent: #1f3b33;
+  --heading: var(--sans);
+  --sheet: #f9f9f4;
+  --sheet-ink: #1f3b33;
+}
+.north header,
+.north header a,
+.estate-cover a span,
+.estate-list h2,
+.property-search,
+.property-search label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.north header {
+  justify-content: space-between;
+  padding: 24px 5vw;
+  border-bottom: 1px solid #26473341;
+}
+.north header a:first-child {
+  font-size: clamp(20px, 2vw, 46px);
+  font-weight: 550;
+  letter-spacing: -0.055em;
+}
+.north header a:last-child {
+  font-size: 14px;
+}
+.estate-cover {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  align-items: center;
+  padding: 3vw 5vw 4vw;
+}
+.north small {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 11px;
+}
+.north h1 {
+  font: 420 6.55vw/0.99 var(--sans);
+  letter-spacing: -0.082em;
+  margin: 24px 0 3vw;
+}
+.north h1 i {
+  font: italic 1.17em/0.91 var(--serif);
+  letter-spacing: -0.05em;
+}
+.estate-cover > a {
+  position: relative;
+  overflow: hidden;
+}
+.estate-cover > a img {
+  height: clamp(440px, 65svh, 54vw);
+  transition: transform 0.7s;
+}
+.estate-cover > a:hover img,
+.estate-list a:hover img {
+  transform: scale(1.045);
+}
+.estate-cover a span {
+  position: absolute;
+  inset: auto 20px 20px auto;
+  background: #f4f4ef;
+  padding: 14px 18px;
+  font-size: 14px;
+}
+.north #listings,
+.residence {
+  padding: 0 5vw 7vw;
+}
+.property-search {
+  border-block: 1px solid #26473362;
+  padding: 22px 0;
+  margin-bottom: 28px;
+}
+.property-search label {
+  flex: 1;
+}
+.property-search input {
+  width: 100%;
+  padding: 12px 0;
+}
+.property-search select,
+.property-search button {
+  padding: 12px 1.8vw;
+  margin-inline: 1vw;
+}
+.property-search button {
+  text-decoration: underline;
+}
+.estate-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5vw 3vw;
+  margin-top: 25px;
+}
+.estate-list a div {
+  overflow: hidden;
+}
+.estate-list img {
+  aspect-ratio: 1.4;
+  transition: transform 0.65s;
+}
+.estate-list h2,
+.neighbourhood h2 {
+  font-size: clamp(30px, 3vw, 80px);
+  letter-spacing: -0.065em;
+  justify-content: space-between;
+  margin-top: 0.46em;
+}
+.estate-list p {
+  opacity: 0.82;
+  margin: 5px 0 14px;
+}
+.estate-list b {
+  font-weight: 500;
+}
+.residence > a {
+  display: inline-block;
+  padding: 28px 0;
+}
+.residence section {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 6vw;
+}
+.residence h1 {
+  font-size: 5.35vw;
+}
+.residence-copy p {
+  margin: 22px 0;
+  max-width: 45ch;
+  line-height: 1.7;
+}
+.residence-copy strong {
+  font-weight: 500;
+  display: block;
+  margin: 24px 0;
+  font-size: 26px;
+  letter-spacing: -0.04em;
+}
+.neighbourhood {
+  margin-top: 6vw;
+  padding-top: 5vw;
+  border-top: 1px solid #26473341;
+}
+.neighbourhood p {
+  margin: 24px 0 10px;
+}
+.neighbourhood li {
+  border-top: 1px solid #1f3b3344;
+  padding: 9px 0;
+}
+.schematic {
+  aspect-ratio: 1.4;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  background-color: #e3e6dc;
+  background-image:
+    linear-gradient(
+      127deg,
+      transparent 34%,
+      #fff 34%,
+      #fff 36%,
+      transparent 36%
+    ),
+    repeating-linear-gradient(20deg, transparent 0 70px, #fff 70px 75px),
+    repeating-linear-gradient(113deg, transparent 0 95px, #fff 95px 100px);
+  position: relative;
+}
+.schematic span {
+  background: #24483a;
+  color: white;
+  padding: 8px 16px;
+}
+.schematic svg:nth-of-type(2) {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+}
+.schematic small {
+  position: absolute;
+  bottom: 15px;
+  background: #e3e6dc;
+  font-size: 10px;
+}
+@media (max-width: 760px) {
+  .north header {
+    padding: 18px 4vw;
+  }
+  .north header a {
+    gap: 6px;
+  }
+  .north header a:first-child {
+    font-size: 5vw;
+  }
+  .north header svg {
+    width: 22px;
+  }
+  .north header a:last-child {
+    font-size: 12px;
+  }
+  .estate-cover,
+  .estate-list,
+  .residence section {
+    display: block;
+  }
+  .north h1,
+  .residence h1 {
+    font-size: 13vw;
+    margin: 16px 0 25px;
+  }
+  .estate-cover {
+    padding-block: 36px;
+  }
+  .estate-cover > a {
+    display: block;
+    margin-top: 32px;
+  }
+  .estate-cover > a img {
+    height: 90vw;
+  }
+  .estate-list a {
+    display: block;
+    margin-bottom: 40px;
+  }
+  .property-search {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .property-search label {
+    grid-column: 1/-1;
+    font-size: 16px;
+  }
+  .property-search select,
+  .property-search button {
+    margin: 0;
+    padding-inline: 0;
+  }
+  .residence-copy,
+  .neighbourhood {
+    margin-top: 38px;
+  }
+  .schematic {
+    margin: 30px 0;
+  }
+}
