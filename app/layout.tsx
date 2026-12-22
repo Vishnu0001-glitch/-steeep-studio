@@ -4,6 +4,7 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 import { Motion } from "@/components/Motion";
 import { Analytics } from "@/components/Analytics";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import { siteUrl, title, description } from "@/config/site";
 
 const inter = localFont({
@@ -70,6 +71,7 @@ export default function RootLayout({
       <body>
         <Motion />
         <Analytics />
+        <VercelAnalytics />
         {children}
       </body>
     </html>
