@@ -93,6 +93,7 @@ export function Basket({
                 <p>{l.option}</p>
                 <div className="flex items-center">
                   <button
+                    type="button"
                     aria-label={"Decrease " + l.name}
                     onClick={() => change(i, l.qty - 1)}
                   >
@@ -100,12 +101,14 @@ export function Basket({
                   </button>
                   {l.qty}
                   <button
+                    type="button"
                     aria-label={"Increase " + l.name}
                     onClick={() => change(i, l.qty + 1)}
                   >
                     <Plus size={15} />
                   </button>
                   <button
+                    type="button"
                     aria-label={"Remove " + l.name}
                     onClick={() => change(i, 0)}
                   >
@@ -122,7 +125,11 @@ export function Basket({
           >
             Subtotal <span>{total}</span>
           </div>
-          <button className="action" onClick={() => open("checkout")}>
+          <button
+            type="button"
+            className="action"
+            onClick={() => open("checkout")}
+          >
             {checkout.title}
           </button>
         </>
@@ -130,6 +137,7 @@ export function Basket({
         <p>Your bag is empty.</p>
       )}
       <button
+        type="button"
         className="block mt-5 underline py-2"
         onClick={() => open("closed")}
       >

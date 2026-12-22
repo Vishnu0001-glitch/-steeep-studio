@@ -37,11 +37,11 @@ export function Simulation({
         <div role="status" className="receipt">
           <Check size={36} />
           <strong>{config.title}</strong>
-          {receipt.map((s, i) => (
-            <p key={i}>{s}</p>
+          {receipt.map((s) => (
+            <p key={s}>{s}</p>
           ))}
           <p>This was a simulation. Nothing was sent, booked or charged.</p>
-          <button className="action" onClick={close}>
+          <button type="button" className="action" onClick={close}>
             Done
           </button>
         </div>
@@ -107,13 +107,18 @@ export function Filters({
   label?: string;
 }) {
   return (
-    <div role="group" aria-label={label} className="filters">
+    <fieldset aria-label={label} className="filters">
       {items.map((f) => (
-        <button key={f} aria-pressed={active === f} onClick={() => select(f)}>
+        <button
+          type="button"
+          key={f}
+          aria-pressed={active === f}
+          onClick={() => select(f)}
+        >
           {f}
         </button>
       ))}
-    </div>
+    </fieldset>
   );
 }
 
@@ -139,13 +144,17 @@ export function Gallery({
     >
       <Photo name={name} key={name} alt={alt} />
       <figcaption>
-        <button aria-label="Previous photo" onClick={() => move(-1)}>
+        <button
+          type="button"
+          aria-label="Previous photo"
+          onClick={() => move(-1)}
+        >
           <ArrowLeft />
         </button>
         <span aria-live="polite">
           {i + 1} / {images.length} &nbsp; {alt}
         </span>
-        <button aria-label="Next photo" onClick={() => move(1)}>
+        <button type="button" aria-label="Next photo" onClick={() => move(1)}>
           <ArrowRight />
         </button>
       </figcaption>

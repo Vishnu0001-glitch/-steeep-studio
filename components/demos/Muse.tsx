@@ -34,7 +34,7 @@ const ordered = (items: string[], index: number) => [
   items[index],
   ...items.filter((_, i) => i !== index),
 ];
-export default function Muse() {
+export default function Muse({ fontClass }: { fontClass: string }) {
   const [split, setSplit] = useState(45);
   const [preview, set] = useState<Preview>();
   function visit(service = 0, stylist = 0) {
@@ -56,13 +56,15 @@ export default function Muse() {
     });
   }
   return (
-    <main className="demo muse">
+    <main className={"demo muse " + fontClass}>
       <header>
         <a href="#rituals">Services</a>
         <span>
           MAISON <i>Muse</i>
         </span>
-        <button onClick={() => visit()}>Book a visit</button>
+        <button type="button" onClick={() => visit()}>
+          Book a visit
+        </button>
       </header>
       <section className="muse-intro">
         <div>
@@ -76,7 +78,7 @@ export default function Muse() {
             Considered cuts and lived-in colour, tailored to your natural
             texture.
           </p>
-          <button className="action" onClick={() => visit()}>
+          <button type="button" className="action" onClick={() => visit()}>
             Book an appointment
           </button>
         </div>
@@ -89,7 +91,7 @@ export default function Muse() {
       <section id="rituals">
         <h2>The rituals</h2>
         {rituals.map(([s, n, d, p], i) => (
-          <button key={s} onClick={() => visit(i)}>
+          <button type="button" key={s} onClick={() => visit(i)}>
             <strong>{s}</strong>
             <span>{n}</span>
             <small>{d}</small>
@@ -125,7 +127,7 @@ export default function Muse() {
             Drag the line to see how fine ribbons of warm colour catch the
             light. Styled with a round brush and a little finishing oil.
           </p>
-          <button className="action" onClick={() => visit(1, 1)}>
+          <button type="button" className="action" onClick={() => visit(1, 1)}>
             Book balayage
           </button>
         </div>
@@ -142,7 +144,7 @@ export default function Muse() {
                   ? "Creative director. Mira specialises in face-framing layers, curls and occasion hair."
                   : "Colourist. Leena works with brunettes, from subtle gloss to hand-painted highlights."}
               </p>
-              <button onClick={() => visit(i, i)}>
+              <button type="button" onClick={() => visit(i, i)}>
                 Book with {name.split(" ")[0]} ↗
               </button>
             </article>

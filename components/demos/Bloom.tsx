@@ -32,7 +32,7 @@ const treats = [
     note: "Dark chocolate & raspberry",
   },
 ];
-export default function Bloom() {
+export default function Bloom({ fontClass }: { fontClass: string }) {
   const [active, select] = useState("All");
   const [product, pick] = useState<(typeof treats)[number]>();
   const [size, resize] = useState("500 g");
@@ -47,11 +47,11 @@ export default function Bloom() {
     (product?.price ?? 0) * (size === "1 kg" ? 1.85 : 1) +
     (filling === "Classic" ? 0 : 180);
   return (
-    <main className="demo bloom">
+    <main className={"demo bloom " + fontClass}>
       <header>
         <a href="#treats">The bakery</a>
         <strong>Butter &amp; Bloom</strong>
-        <button onClick={() => bag.open("bag")}>
+        <button type="button" onClick={() => bag.open("bag")}>
           <ShoppingBag size={19} /> Bag ({bag.count})
         </button>
       </header>
@@ -68,7 +68,11 @@ export default function Bloom() {
             Small-batch bakes, made by hand
             <br /> in the heart of Hyderabad.
           </p>
-          <button className="action" onClick={() => custom(treats[0])}>
+          <button
+            type="button"
+            className="action"
+            onClick={() => custom(treats[0])}
+          >
             Build your cake
           </button>
         </div>
@@ -94,6 +98,7 @@ export default function Bloom() {
                 <p>{t.note}</p>
                 <strong>{rupees(t.price)}</strong>
                 <button
+                  type="button"
                   onClick={() =>
                     t.kind === "Cakes"
                       ? custom(t)
@@ -136,6 +141,7 @@ export default function Bloom() {
             </select>
           </label>
           <button
+            type="button"
             className="action"
             onClick={() => {
               bag.add({

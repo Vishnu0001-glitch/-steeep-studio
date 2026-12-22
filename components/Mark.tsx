@@ -6,10 +6,10 @@ export function Mark() {
       fill="currentColor"
       className="mark"
     >
-      {Array.from({ length: 12 }, (_, i) => (
+      {Array.from({ length: 12 }, (_, i) => i * 30).map((angle) => (
         <path
-          key={i}
-          transform={"rotate(" + i * 30 + " 22 22)"}
+          key={angle}
+          transform={"rotate(" + angle + " 22 22)"}
           d="M19.55 0H24.45L24 20H20Z"
         />
       ))}

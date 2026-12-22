@@ -1,14 +1,22 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { onInteraction, refreshScroll } from "../onInteraction";
+import { useState, useRef, useEffect } from "react";
 import { ArrowUpRight, ArrowUp, Plus } from "lucide-react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { demoPath, projects } from "@/config/projects";
-import { pricing, extras, rupees } from "@/config/studio";
-import { Signature } from "../Mark";
+import {
+  pricing,
+  rupees,
+  owner,
+  extras,
+  policies,
+  intro,
+} from "@/config/studio";
+import { questions } from "@/config/questions";
 import { Photo } from "../Photo";
+import { Signature } from "../Mark";
 import { Contact } from "./Contact";
+import { Direct } from "./Direct";
+import { Work } from "./Work";
+import { Consent, track } from "../Analytics";
 
 const services = [
   [
@@ -41,112 +49,63 @@ const services = [
   ],
 ];
 
-function Work() {
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion:no-preference)", () => {
-      document
-        .querySelectorAll<HTMLElement>("[data-parallax]")
-        .forEach((el) => {
-          gsap.fromTo(
-            el,
-            { yPercent: -4 },
-            {
-              yPercent: 4,
-              ease: "none",
-              scrollTrigger: {
-                trigger: el.parentElement,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: true,
-              },
-            },
-          );
-        });
-    });
-    return () => media.revert();
-  }, []);
+function Accordion({
+  id,
+  items,
+  active,
+  toggle,
+  title,
+  kicker,
+}: {
+  id: string;
+  items: string[][];
+  active: number;
+  toggle: (index: number) => void;
+  title: React.ReactNode;
+  kicker: string;
+}) {
   return (
-    <section id="work" className="studio-section work">
-      <div className="kicker">01 / Portfolio</div>
-      <div className="section-heading">
-        <h2>
-          Selected <em>work.</em>
-        </h2>
-        <p>
-          Seven concept designs for fictional businesses. Open a live demo and
-          try it as a customer.
-        </p>
+    <section id={id} className="studio-section studio-split">
+      <div>
+        <div className="kicker">{kicker}</div>
+        <h2>{title}</h2>
       </div>
-      <div className="collection">
-        {projects.map((item, i) => (
-          <Link
-            className={"work-link item" + i}
-            key={item.slug}
-            prefetch={false}
-            href={demoPath(item)}
-            aria-label={"View " + item.name + " live demo"}
-          >
-            <div className="work-image" data-preview>
-              <div data-parallax>
-                <Photo name={item.cover} />
+      <div>
+        {items.map(([name, copy], i) => {
+          const key = id + "-" + (i + 1);
+          return (
+            <div
+              className="service"
+              id={key}
+              key={name}
+              onTransitionEnd={(e) => {
+                if (e.propertyName === "grid-template-rows") refreshScroll();
+              }}
+            >
+              <h3>
+                <button
+                  type="button"
+                  aria-expanded={active === i}
+                  aria-controls={key + "-details"}
+                  onClick={() => toggle(active === i ? -1 : i)}
+                >
+                  <small aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </small>
+                  {name}
+                  <Plus strokeWidth={1.4} />
+                </button>
+              </h3>
+              <div id={key + "-details"} aria-hidden={active !== i}>
+                <p>{copy}</p>
               </div>
-              <span className="work-brand">{item.name}</span>
-              <small>
-                0{i + 1} &nbsp; / &nbsp; {item.kind}
-              </small>
             </div>
-            <div className="work-info">
-              <span>
-                {item.name}
-                <small>{item.features}</small>
-              </span>
-              <span>
-                Live demo <ArrowUpRight size={17} />
-              </span>
-            </div>
-          </Link>
-        ))}
+          );
+        })}
       </div>
     </section>
   );
 }
-
-function Services() {
-  const [open, setOpen] = useState(-1);
-  return (
-    <section id="services" className="studio-section studio-split">
-      <div>
-        <div className="kicker">02 / Services</div>
-        <h2>
-          What we <em>do.</em>
-        </h2>
-      </div>
-      <div>
-        {services.map(([name, copy], i) => (
-          <div className="service" key={name}>
-            <h3>
-              <button
-                aria-expanded={open === i}
-                aria-controls={"s" + i}
-                onClick={() => setOpen(open === i ? -1 : i)}
-              >
-                <small>0{i + 1}</small>
-                {name}
-                <Plus strokeWidth={1.4} />
-              </button>
-            </h3>
-            <div id={"s" + i} aria-hidden={open !== i}>
-              <p>{copy}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 const steps = [
   [
     "Understand your business",
@@ -173,22 +132,27 @@ function Process() {
   const [current, set] = useState(0);
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>(".step").forEach((step, i) => {
-        ScrollTrigger.create({
-          trigger: step,
-          start: "top 56%",
-          end: "bottom 56%",
-          onEnter: () => set(i),
-          onEnterBack: () => set(i),
+    return onInteraction(({ gsap, ScrollTrigger }) => {
+      const ctx = gsap.context(() => {
+        gsap.utils.toArray<HTMLElement>(".step").forEach((step, i) => {
+          ScrollTrigger.create({
+            trigger: step,
+            start: "top 56%",
+            end: "bottom 56%",
+            onEnter: () => set(i),
+            onEnterBack: () => set(i),
+          });
         });
-      });
-    }, ref);
-    return () => ctx.revert();
+      }, ref);
+      return () => ctx.revert();
+    });
   }, []);
   return (
-    <section className="studio-section studio-split process" ref={ref}>
+    <section
+      id="process"
+      className="studio-section studio-split process"
+      ref={ref}
+    >
       <div className="process-still">
         <div className="kicker">04 / Our process</div>
         <h2>
@@ -220,58 +184,171 @@ function Process() {
   );
 }
 
-export function Body() {
-  const [plan, choose] = useState("");
+function Pricing({ onChoose }: { onChoose: (plan: string) => void }) {
+  const details = Object.entries(policies).filter(([, value]) => value);
   return (
-    <>
-      <Work />
-      <Services />
-      <section id="pricing" className="studio-section pricing">
-        <div className="kicker">03 / Pricing</div>
-        <div className="section-heading">
-          <h2>
-            Project <em>pricing.</em>
-          </h2>
-          <p>
-            Starting prices in Indian rupees. We’ll confirm the scope and cost
-            with you before work begins.
-          </p>
-        </div>
-        {pricing.map((tier, i) => (
-          <div className="price-line" key={tier.name}>
+    <section id="pricing" className="studio-section pricing">
+      <div className="kicker">03 / Pricing</div>
+      <div className="section-heading">
+        <h2>
+          Project <em>pricing.</em>
+        </h2>
+        <p>
+          Each package lists its inclusions. If you need a feature from another
+          package, we’ll confirm it in your quote.
+        </p>
+      </div>
+      {pricing.map((tier, i) => (
+        <div className="price-line" key={tier.name}>
+          <div className="tier-name">
             <h3>
               <small>0{i + 1}</small>
               {tier.name}
             </h3>
-            <ul>
-              {tier.includes.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
-            <div>
-              {rupees(tier.amount)}
-              <small>onwards</small>
-            </div>
-            <a
-              className="round"
-              aria-label={"Discuss " + tier.name}
-              href="#contact"
-              onClick={() => choose(tier.name)}
-            >
-              <ArrowUpRight size={20} />
-            </a>
+            {tier.name === "Business" && (
+              <span className="recommended">Recommended</span>
+            )}
+            <p>{tier.summary}</p>
           </div>
-        ))}
-        <div className="extras">
-          <strong>Separate costs</strong>
-          {extras.map(([name, detail]) => (
-            <p key={name}>
-              {name}
-              <small>{detail}</small>
-            </p>
-          ))}
+          <ul>
+            {[...tier.inherits, ...tier.includes].map((feature) => (
+              <li key={feature}>
+                {feature}
+                {tier.inherits.includes(feature) &&
+                  " (also included in a lower package)"}
+              </li>
+            ))}
+          </ul>
+          <div className="tier-cost">
+            {rupees(tier.amount)}
+            <small>onwards</small>
+          </div>
+          <a href="#contact" onClickCapture={() => onChoose(tier.name)}>
+            Choose {tier.name} <ArrowUpRight size={16} />
+          </a>
         </div>
-      </section>
+      ))}
+      <div className="extras">
+        <strong>Separate costs</strong>
+        {extras.map(([name, detail]) => (
+          <p key={name}>
+            {name}
+            <small>{detail}</small>
+          </p>
+        ))}
+      </div>
+      {details.length > 0 && (
+        <dl className="terms">
+          {details.map(([key, value]) => (
+            <div key={key}>
+              <dt>{key}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </section>
+  );
+}
+function Footer({
+  year,
+  openService,
+}: {
+  year: number;
+  openService: (index: number) => void;
+}) {
+  const [currentYear, setYear] = useState(year);
+  useEffect(() => setYear(new Date().getFullYear()), []);
+  return (
+    <footer className="studio-footer">
+      <div className="footer-main">
+        <div>
+          <Signature />
+          <p>
+            Independent web design and development for small businesses in
+            Hyderabad and across India.
+          </p>
+        </div>
+        <nav aria-label="Quick links">
+          <strong>Studio</strong>
+          {[
+            "Work",
+            "Services",
+            "Pricing",
+            "Process",
+            "About",
+            "FAQ",
+            "Contact",
+          ].map((label) => (
+            <a key={label} href={"#" + label.toLowerCase()}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <nav aria-label="Services">
+          <strong>Services</strong>
+          {services.map(([name], i) => (
+            <a
+              href={"#services-" + (i + 1)}
+              key={name}
+              onClick={() => openService(i)}
+            >
+              {name}
+            </a>
+          ))}
+        </nav>
+        <div>
+          <strong>Contact</strong>
+          <Direct />
+        </div>
+      </div>
+      <div className="footer-end">
+        <div>© {currentYear} Steeep Studio</div>
+        {owner.privacy && <a href={owner.privacy}>Privacy Policy</a>}
+        {owner.terms && <a href={owner.terms}>Terms</a>}
+        <Consent />
+        <a className="flex items-center gap-2" href="#home">
+          Back to top <ArrowUp size={16} />
+        </a>
+      </div>
+    </footer>
+  );
+}
+
+export function Body({
+  canSend,
+  year,
+  founder,
+  children,
+}: {
+  canSend: boolean;
+  year: number;
+  founder: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  const [plan, setPlan] = useState("");
+  const [service, showService] = useState(-1);
+  const [question, showQuestion] = useState(-1);
+  function choose(name: string) {
+    setPlan(name);
+    if (name) track("package_select", { package_name: name });
+  }
+  return (
+    <>
+      <Work />
+      <Accordion
+        items={services}
+        kicker="02 / Services"
+        id="services"
+        title={
+          <>
+            What we <em>do.</em>
+          </>
+        }
+        active={service}
+        toggle={showService}
+      />
+      <Pricing onChoose={choose} />
       <Process />
       <section id="about" className="studio-section studio-split about">
         <div>
@@ -281,29 +358,33 @@ export function Body() {
           </h2>
         </div>
         <div>
+          <p>{intro}</p>
           <p>
-            We’re an independent web design and development studio based in
-            Hyderabad, India.
-          </p>
-          <p>
-            We start with the small details that matter to your customers. Can
-            they read the menu on a phone in bright sunlight? Can they book a
+            Can someone read your menu in bright sunlight? Can they book a
             weekend appointment without calling? Those questions guide how we
             design, write and build each page.
           </p>
           <a className="text-link" href="#contact">
             Work with us <ArrowUpRight size={17} />
           </a>
+          {founder}
         </div>
       </section>
-      <Contact plan={plan} choose={choose} />
-      <footer className="studio-footer">
-        <Signature />
-        <span>Hyderabad, India</span>
-        <a className="flex items-center gap-2" href="#home">
-          Back to top <ArrowUp size={16} />
-        </a>
-      </footer>
+      {children}
+      <Accordion
+        items={questions}
+        id="faq"
+        kicker="06 / FAQ"
+        title={
+          <>
+            Common <em>questions.</em>
+          </>
+        }
+        active={question}
+        toggle={showQuestion}
+      />
+      <Contact plan={plan} choose={choose} canSend={canSend} />
+      <Footer year={year} openService={showService} />
     </>
   );
 }

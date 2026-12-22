@@ -32,7 +32,7 @@ export function Dialog({
         e.preventDefault();
         onClose();
       }}
-      onClick={(e) => {
+      onPointerDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >

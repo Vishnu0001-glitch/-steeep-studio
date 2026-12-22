@@ -9,6 +9,7 @@ type Props = { params: Promise<{ home: string }> };
 export async function generateMetadata({ params }: Props) {
   const { home } = await params;
   return {
+    alternates: { canonical: "/work/northline-estates/" + home },
     title:
       estates.find((e) => e.slug === home)?.name +
       " · Northline Estates concept",

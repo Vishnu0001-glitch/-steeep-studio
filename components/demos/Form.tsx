@@ -26,13 +26,13 @@ const trial: Preview = {
   date: "Trial date",
   action: "Preview trial booking",
 };
-export default function Form() {
+export default function Form({ fontClass }: { fontClass: string }) {
   const [day, setDay] = useState("Mon");
   const [preview, set] = useState<Preview>();
   const [bmi, result] = useState("");
   const [, am, pm] = weeks.find((w) => w[0] === day)!;
   return (
-    <main className="demo athletics">
+    <main className={"demo athletics " + fontClass}>
       <header>
         <strong>
           FORM <i>ATHLETICS</i>
@@ -42,7 +42,7 @@ export default function Form() {
           <a href="#plans">Membership</a>
           <a href="#bmi">BMI</a>
         </nav>
-        <button className="action" onClick={() => set(trial)}>
+        <button type="button" className="action" onClick={() => set(trial)}>
           Book a trial <ArrowUpRight size={18} />
         </button>
       </header>
@@ -81,6 +81,7 @@ export default function Form() {
               <h3>{v}</h3>
               <p>45 MIN &nbsp; / &nbsp; {i === 0 ? "ARJUN" : "TARA"}</p>
               <button
+                type="button"
                 aria-label={"Try " + v}
                 onClick={() =>
                   set({
@@ -125,6 +126,7 @@ export default function Form() {
         <h2>Memberships</h2>
         {plans.map(([plan, price, desc]) => (
           <button
+            type="button"
             key={plan}
             onClick={() =>
               set({ ...trial, intro: plan + " · ₹" + price + " / month" })
@@ -181,7 +183,9 @@ export default function Form() {
               required
             />
           </label>
-          <button className="action">Calculate</button>
+          <button type="submit" className="action">
+            Calculate
+          </button>
           <output aria-live="polite">{bmi && "BMI " + bmi + " kg/m²"}</output>
         </form>
       </section>

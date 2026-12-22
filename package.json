@@ -4,11 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
+    "prebuild": "node scripts/prepare-build.mjs",
+    "lint": "biome lint app components config lib scripts tests next.config.ts playwright.config.ts --diagnostic-level=error",
     "build": "next build --webpack",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
-    "format": "prettier --write app components config tests next.config.ts playwright.config.ts tsconfig.json"
+    "format": "prettier --write app components config lib scripts tests next.config.ts playwright.config.ts tsconfig.json"
   },
   "dependencies": {
     "@fontsource-variable/cormorant-garamond": "^5",
@@ -26,6 +28,7 @@
     "sharp": "^0.34.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
     "@playwright/test": "^1.56.0",
     "@tailwindcss/postcss": "^4.1.0",
     "@types/node": "^22",

@@ -1,21 +1,30 @@
 "use client";
+import { onInteraction } from "../onInteraction";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useCallback,
+  useLayoutEffect,
+} from "react";
+import { useAnimate } from "framer-motion/mini";
 import {
   ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Menu,
+  Pause,
+  Play,
   X,
 } from "lucide-react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { gsap } from "gsap";
 import { Photo } from "../Photo";
 import { Signature } from "../Mark";
 import { projects, demoPath } from "@/config/projects";
+import { pricing, rupees } from "@/config/studio";
+import { track } from "../Analytics";
 
 const pages = ["Work", "Services", "Pricing", "About"];
 function Header() {
@@ -43,6 +52,7 @@ function Header() {
         Let’s Talk <ArrowUpRight size={18} />
       </a>
       <button
+        type="button"
         className="mobile-toggle"
         aria-label="Open navigation"
         aria-expanded={open}
@@ -58,13 +68,18 @@ function Header() {
         className="mobile-panel"
         aria-label="Navigation"
         onClose={() => setOpen(false)}
-        onClick={(e) => {
+        onClickCapture={(e) => {
           if ((e.target as Element).closest("a")) close();
         }}
       >
         <div className="flex justify-between items-center">
           <Signature />
-          <button className="p-3" aria-label="Close navigation" onClick={close}>
+          <button
+            type="button"
+            className="p-3"
+            aria-label="Close navigation"
+            onClick={close}
+          >
             <X />
           </button>
         </div>
@@ -162,40 +177,100 @@ const actions = [
   "Explore collection",
   "Find a home",
 ];
+function Scene({ index }: { index: number }) {
+  const project = projects[index];
+  return (
+    <div className={"scene scene" + index} aria-hidden="true">
+      <Photo
+        name={project.cover}
+        alt={project.name + " website preview"}
+        eager
+      />
+      <div className="scene-top">
+        {!index ? <CoffeeLogo /> : project.name}
+        <span />
+      </div>
+      <div className="scene-bottom">
+        <p>{lines[index]}</p>
+        <span>
+          {actions[index]} <ArrowUpRight size={14} />
+        </span>
+      </div>
+      {!index && <RoastSeal />}
+    </div>
+  );
+}
 function Showcase() {
-  const [index, show] = useState(0);
+  const [{ index, previous }, setSlide] = useState({ index: 0, previous: -1 });
+  const [scope, animate] = useAnimate<HTMLAnchorElement>();
+  const [paused, pause] = useState(false);
   const start = useRef<number | null>(null);
-  const reduced = useReducedMotion();
+
   const ref = useRef<HTMLElement>(null);
   const project = projects[index];
+  const manual = useRef(false);
+  const next = useCallback((step: number) => {
+    const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    setSlide((now) => ({
+      index: (now.index + step + projects.length) % projects.length,
+      previous: reduced ? -1 : now.index,
+    }));
+  }, []);
   useEffect(() => {
-    if (reduced) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const t = ScrollTrigger.create({
-      trigger: ref.current,
-      start: "top -12%",
-      end: "bottom 15%",
-      onEnter: () => show((i) => (i + 1) % projects.length),
-      onLeaveBack: () =>
-        show((i) => (i + projects.length - 1) % projects.length),
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    return onInteraction(({ ScrollTrigger }) => {
+      const t = ScrollTrigger.create({
+        trigger: ref.current,
+        start: "top -12%",
+        end: "bottom 15%",
+        onEnter: () => {
+          if (!manual.current) next(1);
+        },
+        onLeaveBack: () => {
+          if (!manual.current) next(-1);
+        },
+      });
+      return () => t.kill();
     });
-    return () => t.kill();
-  }, [reduced]);
-  function next(step: number) {
-    show((i) => (i + step + projects.length) % projects.length);
-  }
+  }, [next]);
+  useLayoutEffect(() => {
+    const node = scope.current.lastElementChild as HTMLElement | null;
+    if (previous === -1 || !node) return;
+    let live = true;
+    const animation = animate(
+      node,
+      { opacity: [0, 1], transform: ["scale(1.045)", "scale(1)"] },
+      { duration: 0.55, ease: [0.33, 0.05, 0.18, 1] },
+    );
+    animation.then(() => {
+      if (live)
+        setSlide((now) =>
+          now.index === index ? { index, previous: -1 } : now,
+        );
+    });
+    return () => {
+      live = false;
+      animation.cancel();
+    };
+  }, [index, previous, scope, animate]);
   return (
     <figure
       className="showcase"
       ref={ref}
       aria-label="Featured concept websites"
       aria-roledescription="carousel"
+      onKeyDown={(e) => {
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault();
+          next(e.key === "ArrowRight" ? 1 : -1);
+        }
+      }}
     >
       <Link
         className="stage"
+        ref={scope}
         data-preview
         href={demoPath(project)}
-        aria-label={"Open " + project.name + " live demo"}
         prefetch={false}
         onTouchStart={(e) => {
           start.current = e.touches[0].clientX;
@@ -207,33 +282,9 @@ function Showcase() {
           start.current = null;
         }}
       >
-        <AnimatePresence initial={false}>
-          <motion.div
-            key={index}
-            className={"scene scene" + index}
-            aria-hidden="true"
-            initial={{ opacity: 0, scale: 1.045 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{
-              duration: reduced ? 0 : 0.55,
-              ease: [0.33, 0.05, 0.18, 1],
-            }}
-          >
-            <Photo name={project.cover} eager />
-            <div className="scene-top">
-              {!index ? <CoffeeLogo /> : project.name}
-              <span />
-            </div>
-            <div className="scene-bottom">
-              <p>{lines[index]}</p>
-              <span>
-                {actions[index]} <ArrowUpRight size={14} />
-              </span>
-            </div>
-            {!index && <RoastSeal />}
-          </motion.div>
-        </AnimatePresence>
+        <span className="sr-only">Open {project.name} live demo</span>
+        {previous !== -1 && <Scene key={previous} index={previous} />}
+        <Scene key={index} index={index} />
       </Link>
       <figcaption>
         <span className="meter">
@@ -246,10 +297,27 @@ function Showcase() {
         <span className="scene-label" aria-live="polite">
           {project.name} <span>{project.kind} concept</span>
         </span>
-        <button aria-label="Previous project" onClick={() => next(-1)}>
+        <button
+          type="button"
+          className="pause-showcase"
+          aria-label={
+            paused ? "Resume scroll transitions" : "Pause scroll transitions"
+          }
+          onClick={() => {
+            manual.current = !paused;
+            pause(!paused);
+          }}
+        >
+          {paused ? <Play size={15} /> : <Pause size={15} />}
+        </button>
+        <button
+          type="button"
+          aria-label="Previous project"
+          onClick={() => next(-1)}
+        >
           <ArrowLeft size={19} />
         </button>
-        <button aria-label="Next project" onClick={() => next(1)}>
+        <button type="button" aria-label="Next project" onClick={() => next(1)}>
           <ArrowRight size={19} />
         </button>
       </figcaption>
@@ -272,27 +340,35 @@ export function Hero() {
           </div>
           <h1 id="hero-title">
             <span>
-              <b>Good businesses</b>
+              <b>Websites that</b>
             </span>{" "}
             <span>
-              <b>deserve better</b>
+              <b>turn visitors into</b>
             </span>{" "}
             <span>
               <b>
-                <em>websites.</em>
+                <em>customers.</em>
               </b>
             </span>
           </h1>
           <p>
-            Websites designed around your business, your customers and the way
-            you work.
+            We design and develop custom websites for cafés, restaurants,
+            salons, gyms and growing businesses in Hyderabad and across India.
           </p>
+          <small className="starting-price">
+            Websites starting at {rupees(pricing[0].amount)}
+          </small>
           <div className="hero-actions">
-            <a className="pill hot" data-magnetic href="#work">
-              Explore our work <ArrowDown size={18} />
+            <a
+              className="pill hot"
+              data-magnetic
+              href="#contact"
+              onClickCapture={() => track("free_quote")}
+            >
+              Get a Free Quote <ArrowUpRight size={18} />
             </a>
-            <a className="text-link" href="#contact">
-              Discuss a project <ArrowUpRight size={18} />
+            <a className="text-link" href="#work">
+              Explore Our Work <ArrowDown size={18} />
             </a>
           </div>
         </div>

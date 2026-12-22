@@ -40,7 +40,7 @@ function Listings() {
         </Link>
       </section>
       <section id="listings">
-        <div role="search" className="property-search">
+        <search className="property-search">
           <label>
             <Search size={18} />
             <input
@@ -74,6 +74,7 @@ function Listings() {
             ))}
           </select>
           <button
+            type="button"
             onClick={() => {
               query("");
               filter("");
@@ -82,7 +83,7 @@ function Listings() {
           >
             Reset
           </button>
-        </div>
+        </search>
         <p aria-live="polite">
           {results.length
             ? results.length +
@@ -133,7 +134,7 @@ function Residence({ index }: { index: number }) {
           </p>
           <p>{e.feature}</p>
           <strong>₹{e.price} Cr</strong>
-          <button className="action" onClick={() => set(true)}>
+          <button type="button" className="action" onClick={() => set(true)}>
             Request a site visit <ArrowUpRight size={18} />
           </button>
         </div>

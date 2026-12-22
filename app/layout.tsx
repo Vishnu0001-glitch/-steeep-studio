@@ -1,26 +1,45 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/inter";
-import "@fontsource/instrument-serif/latin-400.css";
-import "@fontsource/instrument-serif/latin-400-italic.css";
+import localFont from "next/font/local";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { Motion } from "@/components/Motion";
+import { Analytics } from "@/components/Analytics";
+import { siteUrl, title, description } from "@/config/site";
 
-const url =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL &&
-    "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL) ||
-  "http://localhost:3000";
-const title = "Steeep Studio — Web design & development in Hyderabad";
-const description =
-  "Explore seven interactive concept websites and plan a custom website for your business with Steeep Studio, an independent studio in Hyderabad, India.";
+const inter = localFont({
+  src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--inter",
+  display: "swap",
+});
+const instrument = localFont({
+  src: [
+    {
+      path: "../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+  ],
+  variable: "--instrument",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+});
 export const metadata: Metadata = {
-  metadataBase: new URL(url),
+  metadataBase: siteUrl,
   title: { default: title, template: "%s — Steeep Studio" },
   description,
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+  },
   openGraph: {
     title,
     description,
+    url: siteUrl,
     siteName: "Steeep Studio",
     locale: "en_IN",
     type: "website",
@@ -29,11 +48,16 @@ export const metadata: Metadata = {
         url: "/share.jpg",
         width: 1200,
         height: 630,
-        alt: "Steeep Studio — Good businesses deserve better websites.",
+        alt: "Steeep Studio — Websites that turn visitors into customers.",
       },
     ],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/share.jpg"],
+  },
 };
 export const viewport: Viewport = { themeColor: "#f8f6f0" };
 export default function RootLayout({
@@ -42,9 +66,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" className={inter.variable + " " + instrument.variable}>
       <body>
         <Motion />
+        <Analytics />
         {children}
       </body>
     </html>

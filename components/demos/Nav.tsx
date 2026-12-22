@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { track } from "../Analytics";
 export function DemoNav() {
   const slug = usePathname().split("/")[2];
   return (
@@ -13,7 +14,10 @@ export function DemoNav() {
       <span>
         Concept <b>design</b>
       </span>
-      <Link href={"/?project=" + slug + "#contact"}>
+      <Link
+        href={"/?project=" + slug + "#contact"}
+        onClick={() => track("similar_website", { project: slug })}
+      >
         <b>Enquire about a similar website</b>
         <i>Enquire</i>
         <ArrowUpRight size={14} />

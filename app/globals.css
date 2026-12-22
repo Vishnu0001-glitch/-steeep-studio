@@ -5,8 +5,8 @@
   --paper: #f8f6f0;
   --orange: #ce471c;
   --fine: rgba(42, 38, 30, 0.21);
-  --serif: "Instrument Serif", Georgia, serif;
-  --sans: "Inter Variable", Arial, sans-serif;
+  --serif: var(--instrument), Georgia, serif;
+  --sans: var(--inter), Arial, sans-serif;
   --pad: 5vw;
 }
 body {
@@ -121,10 +121,11 @@ svg {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .route {
+  .route:not(:has(> .studio)),
+  .route.returning {
     animation: enter 0.46s ease-out;
   }
-  .photo.developed {
+  .photo[loading="lazy"].developed {
     animation: develop 0.4s ease;
   }
 }

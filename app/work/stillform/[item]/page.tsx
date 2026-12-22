@@ -9,6 +9,7 @@ type Props = { params: Promise<{ item: string }> };
 export async function generateMetadata({ params }: Props) {
   const { item } = await params;
   return {
+    alternates: { canonical: "/work/stillform/" + item },
     title: garments.find((g) => g.slug === item)?.name + " · STILLFORM concept",
   };
 }

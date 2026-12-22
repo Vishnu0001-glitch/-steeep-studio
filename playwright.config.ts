@@ -1,4 +1,8 @@
 import { defineConfig } from "@playwright/test";
+import { loadEnvConfig } from "@next/env";
+
+// Use the same public contact settings as the Next.js build.
+loadEnvConfig(process.cwd());
 const baseURL = "http://127.0.0.1:3210";
 export default defineConfig({
   testDir: "./tests",

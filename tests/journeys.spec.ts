@@ -55,6 +55,9 @@ test("studio hero, menu, accordion, pricing and contact", async ({
   isMobile,
 }) => {
   await load(page, "/");
+  if (!isMobile) await click(page, "Pause scroll transitions");
+  await expect(page.locator(".work-link")).toHaveCount(4);
+  await click(page, "View All Projects");
   for (const [i, p] of projects.entries()) {
     if (i) await click(page, "Next project");
     await expect(page.locator(".stage")).toHaveAttribute("href", demoPath(p));
@@ -67,22 +70,31 @@ test("studio hero, menu, accordion, pricing and contact", async ({
   await click(page, "Previous project");
   await expect(page.locator(".stage")).toHaveAttribute("href", north);
   if (isMobile) await click(page, "Open navigation");
-  await page.getByRole("link", { name: "Services", exact: true }).click();
+  await page
+    .locator(".mast")
+    .getByRole("link", { name: "Services", exact: true })
+    .click();
   await expect(page.locator("#services")).toBeInViewport();
-  const services = page.locator(".service button");
+  const services = page.locator("#services .service button");
   for (let i = 0; i < 7; i++) {
     await services.nth(i).click();
     await expect(services.nth(i)).toHaveAttribute("aria-expanded", "true");
   }
   await services.last().click();
-  await page.getByRole("link", { name: "Discuss Business" }).click();
+  await page.getByRole("link", { name: "Choose Business" }).click();
   await expect(page.locator("#contact")).toBeInViewport();
+  await page.getByLabel("Your name").fill("Test visitor");
   await page.getByLabel("Business name").fill("Hyderabad Books");
   await page.getByLabel("Business category").selectOption("Other");
   await page.getByText("Online store", { exact: true }).click();
   await page.getByLabel("Project description").fill("Local pickup");
   await click(page, "WhatsApp enquiry");
   const draft = page.getByLabel("Your message");
+  const review = page.getByRole("dialog");
+  await expect(review).toBeVisible();
+  expect(
+    await review.evaluate((el) => el.scrollWidth - el.clientWidth),
+  ).toBeLessThanOrEqual(1);
   for (const word of [
     "Hyderabad Books",
     "Business",
@@ -91,11 +103,38 @@ test("studio hero, menu, accordion, pricing and contact", async ({
     "Local pickup",
   ])
     expect(await draft.inputValue()).toContain(word);
-  if (!owner.whatsapp)
+  if (owner.whatsapp) {
+    const chats = page.locator("a[href^='https://wa.me/']");
+    await expect(chats).toHaveCount(3);
+    for (const link of await chats.all()) {
+      const url = new URL((await link.getAttribute("href"))!);
+      expect(url.pathname).toBe("/" + owner.whatsapp);
+      expect(url.searchParams.get("text")).toContain("Hello Steeep Studio!");
+    }
+    await expect(
+      page.getByRole("button", { name: "Open WhatsApp" }),
+    ).toBeVisible();
+  } else {
     await expect(page.locator("a[href*='wa.me']")).toHaveCount(0);
+  }
   await page.keyboard.press("Escape");
-  await click(page, owner.email || "Email");
+  await page.locator("input[name=email]").fill("visitor@example.test");
+  await click(page, "Email enquiry");
   await expect(page.getByRole("dialog")).toContainText("Email enquiry");
+  expect(
+    await review.evaluate((el) => el.scrollWidth - el.clientWidth),
+  ).toBeLessThanOrEqual(1);
+  if (owner.email) {
+    const emailLinks = page.locator(".direct a[href^='mailto:']");
+    await expect(emailLinks).toHaveCount(2);
+    for (const link of await emailLinks.all()) {
+      await expect(link).toHaveAttribute("href", "mailto:" + owner.email);
+    }
+    await expect(
+      page.getByRole("button", { name: "Open email app" }),
+    ).toBeVisible();
+    await expect(draft).toHaveValue(/visitor@example\.test/);
+  }
   await click(page, "Close");
   await page.getByRole("link", { name: "Back to top" }).click();
   await expect(page.locator(".mast")).toBeInViewport();
@@ -202,6 +241,8 @@ test("real estate search, gallery and visit", async ({ page }) => {
   await page.locator(".demo-bar a").last().click();
   await expect(page.locator("#contact")).toBeInViewport();
   await expect(page.getByLabel("Business category")).toHaveValue("Real estate");
+  await page.getByLabel("Your name").fill("Test visitor");
+  await page.getByLabel("Business name").fill("Test estates");
   await click(page, "WhatsApp enquiry");
   await expect(page.getByLabel("Your message")).toHaveValue(
     /Northline Estates/,
@@ -258,6 +299,7 @@ test("browse from the studio and return by keyboard", async ({ page }) => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.getByRole("link", { name: "Steeep Studio", exact: true }).click();
   await expect(page.locator("#work")).toBeInViewport();
+  await click(page, "View All Projects");
   await page.getByRole("link", { name: "View Maison Muse live demo" }).click();
   await expect(page).toHaveURL(/maison-muse/);
   await expect(page.locator("header")).toBeInViewport();
@@ -293,5 +335,33 @@ test("mobile-style swipe advances the showcase and all mockups load", async ({
       )
       .toBeGreaterThan(0);
     await click(page, "Next project");
+  }
+});
+test("every concept has working section links, enquiry and return navigation", async ({
+  page,
+}) => {
+  test.setTimeout(180000);
+  for (const project of projects) {
+    await test.step(project.name, async () => {
+      await load(page, demoPath(project));
+      const anchors = page.locator('a[href^="#"]:visible');
+      for (const link of await anchors.all()) {
+        const hash = await link.getAttribute("href");
+        await link.click();
+        await expect(page.locator(hash!)).toBeInViewport();
+      }
+      await page.locator(".demo-bar a").last().click();
+      await expect(page.getByLabel("Design reference")).toHaveValue(
+        project.slug,
+      );
+      await expect(page.getByLabel("Business category")).toHaveValue(
+        project.kind,
+      );
+      await expect(page.locator("#contact")).toBeInViewport();
+      await page.goBack();
+      await expect(page).toHaveURL(new RegExp(demoPath(project)));
+      await page.locator(".demo-bar a").first().click();
+      await expect(page.locator("#work")).toBeInViewport();
+    });
   }
 });

@@ -47,11 +47,11 @@ const table: Preview = {
   date: "Dining date",
   action: "Preview reservation",
 };
-export default function Saffron() {
+export default function Saffron({ fontClass }: { fontClass: string }) {
   const [course, select] = useState("Signatures");
   const [modal, set] = useState<Preview>();
   return (
-    <main className="demo saffron">
+    <main className={"demo saffron " + fontClass}>
       <header>
         <a href="#dishes">Menu</a>
         <span>Saffron House</span>
@@ -71,7 +71,7 @@ export default function Saffron() {
             <br />
             from the kitchens of Hyderabad.
           </p>
-          <button className="action" onClick={() => set(table)}>
+          <button type="button" className="action" onClick={() => set(table)}>
             Reserve a table
           </button>
         </div>
@@ -122,6 +122,7 @@ export default function Saffron() {
             dining room. Choose a set menu for 8 to 20 guests.
           </p>
           <button
+            type="button"
             className="action"
             onClick={() =>
               set({

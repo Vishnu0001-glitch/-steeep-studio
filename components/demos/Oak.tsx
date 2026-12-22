@@ -48,7 +48,9 @@ export default function Oak() {
             <a href="#gallery">Gallery</a>
             <a href="#visit">Visit</a>
           </nav>
-          <button onClick={() => set(reservation)}>Reserve a table</button>
+          <button type="button" onClick={() => set(reservation)}>
+            Reserve a table
+          </button>
         </header>
         <div>
           <small>Specialty coffee · Hyderabad</small>
@@ -115,10 +117,15 @@ export default function Oak() {
             <br />
             Saturday – Sunday &nbsp; 8 am – 10 pm
           </p>
-          <button className="action" onClick={() => set(reservation)}>
+          <button
+            type="button"
+            className="action"
+            onClick={() => set(reservation)}
+          >
             Reserve a table
           </button>
           <button
+            type="button"
             className="oak-chat"
             onClick={() =>
               set({

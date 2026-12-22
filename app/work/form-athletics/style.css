@@ -3,7 +3,7 @@
   color: white;
   --accent: #d0fa48;
   --on-accent: #131313;
-  --heading: "Anton", Impact, sans-serif;
+  --heading: var(--anton), Impact, sans-serif;
 }
 .athletics header,
 .athletics nav,

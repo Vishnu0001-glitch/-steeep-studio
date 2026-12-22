@@ -16,6 +16,7 @@ export default function Still({ item }: { item?: number }) {
   function favourite(i: number) {
     return (
       <button
+        type="button"
         aria-label={"Wishlist " + garments[i].name}
         aria-pressed={saved.includes(i)}
         className="save"
@@ -61,12 +62,14 @@ export default function Still({ item }: { item?: number }) {
         <Link href={shop}>STILLFORM</Link>
         <Link href={shop + "#shop"}>Collection</Link>
         <button
+          type="button"
           aria-label={"View wishlist " + saved.length}
           onClick={() => view(true)}
         >
           <Heart size={18} /> {saved.length}
         </button>
         <button
+          type="button"
           aria-label={"Open bag " + bag.count}
           onClick={() => bag.open("bag")}
         >
@@ -88,6 +91,7 @@ export default function Still({ item }: { item?: number }) {
               {(item === 3 ? ["One size"] : ["XS", "S", "M", "L", "XL"]).map(
                 (s) => (
                   <button
+                    type="button"
                     key={s}
                     aria-pressed={s === size}
                     onClick={() => choose(s)}
@@ -99,6 +103,7 @@ export default function Still({ item }: { item?: number }) {
             </fieldset>
             <div className="flex gap-3 my-7">
               <button
+                type="button"
                 className="action flex-1"
                 disabled={!size}
                 onClick={() =>

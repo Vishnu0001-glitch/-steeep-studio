@@ -47,8 +47,8 @@ export function Photo({
       }
       sizes={sizes}
       loading={eager ? "eager" : "lazy"}
-      fetchPriority={eager ? "high" : "auto"}
-      decoding="async"
+      fetchPriority={eager ? "high" : "low"}
+      decoding={eager ? "sync" : "async"}
       onError={() => setFailed(name)}
       onLoad={(e) => e.currentTarget.classList.add("developed")}
     />
